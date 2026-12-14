@@ -13,6 +13,22 @@
 
   /* ---------- styles (une seule fois) ---------- */
   var CSS = '' +
+    /* « Exercice en direct » et « Question flash » : le panneau est clair, ses boutons doivent l'être aussi, même quand l'ordinateur est en mode sombre */
+    '.present .live{--bg:#f4fbfb;--surface:#fff;--surface-2:#f0f7f8;--ligne:#d5e7ea;--texte:#10303f;--texte-2:#4a6672;--ecume:#eaf8f8;--lagon-3:#bdebee;--c-clair:#e2f5f6;color-scheme:light;color:#10303f}' +
+    '.present .live .pick button:not([aria-pressed="true"]),.present .live .choices button:not(.good),.present .live .btn.ghost{background:#fff;color:#10303f;border-color:#c5d9de}' +
+    '.present .live .q-skill{color:#0e7c86}' +
+    '.present .live .sol{color:#10303f}' +
+    '.ch-top-prof{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:14px 0 6px}' +
+    '.ch-top-prof .grosbtn{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;padding:18px 20px;border-radius:18px;border:2px solid var(--ligne);background:var(--surface);color:var(--texte);font:inherit;text-align:left;cursor:pointer}' +
+    '.ch-top-prof .grosbtn b{font-family:var(--titre);font-size:1.3rem;line-height:1.15}' +
+    '.ch-top-prof .grosbtn span{font-size:.9rem;color:var(--texte-2);overflow-wrap:anywhere}' +
+    '.ch-top-prof .grosbtn.principal{background:var(--lagon,#0e7c86);border-color:var(--lagon,#0e7c86);color:#fff}' +
+    '.ch-top-prof .grosbtn.principal span{color:#e3fbfb}' +
+    '.ch-top-prof .grosbtn:hover:not([disabled]){border-color:var(--lagon,#0e7c86)}' +
+    '.ch-top-prof .grosbtn[disabled]{opacity:.55;cursor:default}' +
+    '.ch-outils{opacity:.92}' +
+    'details.ch-autres{margin-top:8px}' +
+    'details.ch-autres>summary{cursor:pointer;font-weight:700;padding:8px 0;color:var(--texte-2)}' +
     '.chrono-set table{width:100%;border-collapse:collapse;font-size:.92rem}' +
     '.chrono-set td,.chrono-set th{padding:5px 6px;border-bottom:1px solid var(--ligne,#ddd);text-align:left;vertical-align:middle}' +
     '.chrono-set tr.ex td{background:var(--fond-2,#f3f6f8);font-weight:800}' +
@@ -279,6 +295,38 @@
     marche = true; dernier = Date.now(); afficher();
   }
 
+  /* ---------- diaporamas des séquences (chiffrés : ils ne s'ouvrent qu'une fois connecté) ---------- */
+  var DIAPOS = {"2nde-sq05":{"enc":"4ba904163c15","pages":91},"2nde-sq06":{"enc":"ce65cd38f2e9","pages":80},"4e-sq04":{"enc":"e8eac547aa90","pages":167},"4e-sq05":{"enc":"965484989ea6","pages":214},"6e-sq07":{"enc":"20749694b84a","pages":176},"6e-sq08":{"enc":"a744dbb6741d","pages":196}};
+  // les gros diaporamas sont découpés en plusieurs fichiers (data/x/<id>-1.js, -2.js…) : on les recolle avant de les ouvrir
+  var PARTS = {"e8eac547aa90":3,"965484989ea6":3,"20749694b84a":2,"a744dbb6741d":3}, MORCEAUX = {};
+  AX.blobPart = function(id, i, b){ (MORCEAUX[id] = MORCEAUX[id] || [])[i - 1] = b; };
+  function chargeScript(src){ return new Promise(function(ok, ko){ var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = function(){ ko(new Error(src)); }; document.head.appendChild(s); }); }
+  var enCours = {};
+  function chargeParts(id){
+    if(AX.blobs && AX.blobs[id]) return Promise.resolve();
+    if(enCours[id]) return enCours[id];
+    var l = []; for(var i = 1; i <= PARTS[id]; i++) l.push(chargeScript("data/x/" + id + "-" + i + ".js"));
+    return enCours[id] = Promise.all(l).then(function(){ var m = MORCEAUX[id] || []; for(var i = 0; i < PARTS[id]; i++) if(!m[i]) throw new Error("morceau manquant");
+      AX.blob(id, m.join("")); delete MORCEAUX[id]; }).catch(function(e){ delete enCours[id]; throw e; });
+  }
+  function brancheDecrypt(){
+    if(!window.AX || typeof AX.decrypt !== "function" || AX.decrypt.__parts) return;
+    var orig = AX.decrypt, w = function(s, t){ return PARTS[s] ? chargeParts(s).then(function(){ return orig(s, t); }) : orig(s, t); };
+    w.__parts = true; AX.decrypt = w;
+  }
+  brancheDecrypt();
+  function ajouteDiapos(){
+    brancheDecrypt();
+    var cat = AX.DATA && AX.DATA.catalogue; if(!cat || !cat.classes) return;
+    cat.classes.forEach(function(cl){ (cl.matieres || []).forEach(function(m){ (m.chapitres || []).forEach(function(ch){
+      var d = DIAPOS[ch.id]; if(!d) return; ch.docs = ch.docs || [];
+      if(ch.docs.some(function(x){ return x.type === "diapo"; })) return;
+      ch.docs.push({type: "diapo", titre: "Diaporama – " + ch.titre, enc: d.enc, pages: d.pages});
+    }); }); });
+  }
+  if(/^#\/prof/.test(location.hash)) ajouteDiapos();
+  window.addEventListener("hashchange", function(){ if(/^#\/prof/.test(location.hash)) ajouteDiapos(); });
+
   /* ---------- le bouton, dans Espace prof › Présenter ---------- */
   function injecter(){
     var sel = document.getElementById("pch"); if(!sel || sel.getAttribute("data-chrono-ok")) return;
@@ -286,13 +334,28 @@
     sel.setAttribute("data-chrono-ok", "1");
     var card = sel.closest(".card"), t = card && card.querySelector('[data-tool="timer"]'), row = t ? t.parentNode : card;
     if(!row) return;
-    var cid = sel.value, ok = !!(AX.GEN && AX.GEN.has && AX.GEN.has(cid) && AX.sujetView && AX.IDX && AX.IDX[cid]);
-    var b = AX.h('<button class="btn or" type="button" data-chrono title="Projeter un sujet d’entraînement qui défile tout seul, question par question">⏱️ Révision chronométrée</button>');
-    if(!ok){ b.disabled = true; b.title = "Pas de sujet d’entraînement pour ce chapitre"; }
-    b.onclick = function(){ reglages(m[1], sel.value); };
-    row.appendChild(b);
+    var cid = sel.value, ix = AX.IDX && AX.IDX[cid], ok = !!(AX.GEN && AX.GEN.has && AX.GEN.has(cid) && AX.sujetView && ix);
+    var docs = ix ? ix.ch.docs || [] : [], iDiapo = -1, iCours = -1;
+    docs.forEach(function(d, i){ if(d.type === "diapo" && iDiapo < 0) iDiapo = i; if(d.type === "cours" && iCours < 0) iCours = i; });
+    /* en haut, en gros : le diaporama de la séquence, la révision chronométrée, le cours */
+    var top = document.createElement("div"); top.className = "ch-top-prof";
+    function gros(cls, icone, titre, sous, onclick, attr){ var b = AX.h('<button type="button" class="grosbtn ' + cls + '"' + (attr || "") + '><b>' + icone + " " + esc(titre) + '</b><span>' + esc(sous) + '</span></button>'); b.onclick = onclick; top.appendChild(b); return b; }
+    function ouvrir(i){ var b = card.querySelector('.docs .doc[data-i="' + i + '"]'); if(b && !b.disabled) b.click(); }
+    if(iDiapo >= 0){ if(PARTS[docs[iDiapo].enc]) chargeParts(docs[iDiapo].enc).catch(function(){}); var dd = docs[iDiapo], bd = gros("principal", "▶️", "Mon diaporama", (ix.ch.titre || "") + (dd.pages ? " · " + dd.pages + " diapositives" : ""), function(){ ouvrir(iDiapo); }, " data-diapo");
+      var bt = card.querySelector('.docs .doc[data-i="' + iDiapo + '"]'); if(bt && bt.disabled){ bd.disabled = true; bd.querySelector("span").textContent = "Connecte-toi pour l’ouvrir"; } }
+    var bc = gros(iDiapo >= 0 ? "" : "principal", "⏱️", "Révision chronométrée", ok ? "Un sujet d’entraînement qui défile tout seul" : "Pas de sujet d’entraînement pour ce chapitre", function(){ reglages(m[1], sel.value); }, " data-chrono");
+    if(!ok) bc.disabled = true;
+    if(iCours >= 0) gros("", "📄", "Le cours", docs[iCours].titre.replace(/^Cours\s*[–-]\s*/, ""), function(){ ouvrir(iCours); });
+    var tete = card.querySelector(".row"), reprendre = card.querySelector("#presume");
+    var apres = reprendre ? reprendre.closest("p") || reprendre : tete;
+    if(apres && apres.parentNode === card) card.insertBefore(top, apres.nextSibling); else card.insertBefore(top, row);
+    /* les autres fichiers, repliés */
+    var liste = card.querySelector(".docs");
+    if(liste){ var det = document.createElement("details"); det.className = "ch-autres"; det.innerHTML = '<summary>📂 Autres fichiers (' + liste.querySelectorAll(".doc").length + ')</summary>'; liste.parentNode.insertBefore(det, liste); det.appendChild(liste); }
+    row.classList.add("ch-outils");
   }
   if(window.MutationObserver) new MutationObserver(injecter).observe(document.documentElement, {childList: true, subtree: true});
   window.addEventListener("hashchange", function(){ setTimeout(injecter, 0); });
+  styles();
   AX.chrono = {reglages: reglages};
 })();
