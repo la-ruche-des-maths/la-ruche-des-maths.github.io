@@ -8,6 +8,12 @@
 <meta name="theme-color" content="#0E7C86">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="sr" href="#app">Aller au contenu</a>
+<header class="top"><div class="top-in"><a class="brand" href="#/" aria-label="La Ruche, accueil"><span>La <b>Ruche</b></span></a><nav class="crumbs" id="crumbs" aria-label="Fil d’Ariane"></nav><div class="hud" id="hud"></div></div></header>
+<main id="app" tabindex="-1"><noscript><p>Ce site a besoin de JavaScript pour fonctionner.</p></noscript></main>
+<footer class="foot"><span>La Ruche · des maths et des sciences, à ton rythme</span><a href="#/cadre">Comment ça marche</a><a href="#/reviser">Comment réviser</a><a href="#/parents">Parents</a><a href="#/reglages">Réglages</a><a href="#/progres">Ma progression</a><a href="#/sauvegarde">Sauvegarde</a><a href="#/mentions">Mentions légales</a><a href="#/prof">Espace professeur</a><button type="button" class="lien" data-guide="eleve">Visite guidée</button></footer>
 <style>
 html.verrou body>*:not(#porte){display:none!important}
 #porte{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px 16px;background:linear-gradient(160deg,var(--lagon,#0e7c86),#0a5960);overflow:auto}
@@ -37,12 +43,6 @@ html.verrou body>*:not(#porte){display:none!important}
 .porte-sortir{font:inherit;text-decoration:underline;background:none;border:0;color:inherit;cursor:pointer;padding:0}
 </style>
 <script src="assets/js/acces.js"></script>
-</head>
-<body>
-<a class="sr" href="#app">Aller au contenu</a>
-<header class="top"><div class="top-in"><a class="brand" href="#/" aria-label="La Ruche, accueil"><span>La <b>Ruche</b></span></a><nav class="crumbs" id="crumbs" aria-label="Fil d’Ariane"></nav><div class="hud" id="hud"></div></div></header>
-<main id="app" tabindex="-1"><noscript><p>Ce site a besoin de JavaScript pour fonctionner.</p></noscript></main>
-<footer class="foot"><span>La Ruche · des maths et des sciences, à ton rythme</span><a href="#/cadre">Comment ça marche</a><a href="#/reviser">Comment réviser</a><a href="#/parents">Parents</a><a href="#/reglages">Réglages</a><a href="#/progres">Ma progression</a><a href="#/sauvegarde">Sauvegarde</a><a href="#/mentions">Mentions légales</a><a href="#/prof">Espace professeur</a></footer>
 <script src="assets/js/core.js"></script>
 <script src="assets/js/hexa.js"></script>
 <script src="assets/js/exo.js"></script>
@@ -53,7 +53,9 @@ html.verrou body>*:not(#porte){display:none!important}
 <script src="assets/gen/g4e.js"></script>
 <script src="assets/gen/g2nde.js"></script>
 <script src="assets/gen/glycee.js"></script>
-<script src="assets/gen/auto.js"></script><script src="assets/gen/g-vacances.js"></script>
+<script src="assets/gen/auto.js"></script>
+<script src="assets/gen/reperes.js"></script>
+<script src="assets/gen/g-vacances.js"></script>
 <script src="data/catalogue.js"></script>
 <script src="data/etat.js"></script>
 <script src="data/prof.js"></script>
@@ -64,15 +66,22 @@ html.verrou body>*:not(#porte){display:none!important}
 <script src="data/cours-6e.js"></script>
 <script src="data/cours-4e.js"></script>
 <script src="data/cours-2nde.js"></script>
-<script src="data/cours-lycee.js"></script><script src="data/cours-vacances.js"></script>
+<script src="data/cours-lycee.js"></script>
+<script src="data/cours-vacances.js"></script>
 <script src="assets/js/games.js"></script>
 <script src="assets/js/sujet.js"></script>
 <script src="assets/js/suivi.js"></script>
-<script src="assets/js/semaine.js"></script><script src="assets/js/vacances.js"></script><script src="assets/js/cadre.js"></script>
+<script src="assets/js/semaine.js"></script>
+<script src="assets/js/vacances.js"></script>
+<script src="assets/js/cadre.js"></script>
+<script src="assets/js/labo-suivi.js" data-accueil-site></script>
 <script src="assets/js/exos-pdf.js"></script>
 <script src="assets/js/prof.js"></script>
+<script src="assets/js/prof-plus.js"></script>
 <script src="assets/js/chrono.js"></script>
 <script src="assets/js/ruche.js"></script>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/guide.js"></script>
+<script src="assets/js/verrou.js"></script>
 </body>
 </html>
