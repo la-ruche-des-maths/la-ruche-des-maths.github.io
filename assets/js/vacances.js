@@ -153,6 +153,7 @@
       "<li>Les aides sont là pour t’aider : un indice, un coup de main, la correction. Une erreur n’enlève rien.</li>" +
       "<li>À la fin des vacances, tu découvres le prochain chapitre : d’abord le cours (5 minutes de lecture au moins, avec les « Je m’entraine »), puis des exercices.</li>" +
       "<li>Ton professeur voit le travail fait sur le site, avec ton numéro. Fais tes devoirs sur le même appareil, connecté avec ton code.</li>" +
+      "<li>Les devoirs de vacances ne sont pas notés : ils sont là pour t’aider à bien reprendre. <a href='#/cadre'>Ce qui compte pour ta note</a></li>" +
       "</ul></details></div>";
     var semCourante = -1;
     et.forEach(function (e) {

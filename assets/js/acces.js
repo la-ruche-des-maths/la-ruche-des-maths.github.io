@@ -35,7 +35,7 @@
 
   function sessionValide(s) {
     if (!s) return null;
-    if (s.p === 1) { var pr = P(); return pr && s.v === pr.verif ? { prof: true } : null; }
+    if (s.p === 1) { var pr = P(), age = Date.now() - (+s.t || 0); return pr && s.v === pr.verif && age >= 0 && age < 432e5 ? { prof: true } : null; }  // 12 h au plus
     if (typeof s.c !== 'string' || !NOMS[s.c]) return null;
     var L = NUMS[s.c + '|' + (s.g || 0)];
     return L && L.indexOf(s.n) >= 0 ? { c: s.c, g: s.g || 0, n: s.n, partage: !!s.partage } : null;
@@ -45,7 +45,7 @@
     return crypto.subtle.importKey('raw', new TextEncoder().encode(txt), 'PBKDF2', false, ['deriveBits'])
       .then(function (k) { return crypto.subtle.deriveBits({ name: 'PBKDF2', salt: b64(pr.salt), iterations: pr.iter, hash: 'SHA-256' }, k, 256); })
       .then(function (bits) { return crypto.subtle.digest('SHA-256', bits); })
-      .then(function (d) { return hex(d) === pr.verif ? { p: 1, v: pr.verif } : null; });
+      .then(function (d) { return hex(d) === pr.verif ? { p: 1, v: pr.verif, t: Date.now() } : null; });
   }
   // le suivi de l'élève : même identité que la carte « Mon suivi » (numéro + code)
   function activerSuivi(c, g, n, p) {
