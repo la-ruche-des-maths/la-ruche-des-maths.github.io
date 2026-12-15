@@ -11,17 +11,18 @@
 <style>
 html.verrou body>*:not(#porte){display:none!important}
 #porte{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px 16px;background:linear-gradient(160deg,var(--lagon,#0e7c86),#0a5960);overflow:auto}
-.porte-carte{width:100%;max-width:400px;background:#fff;color:var(--texte,#10303f);border-radius:var(--rayon,18px);box-shadow:0 18px 50px #0006;padding:26px 24px 20px;text-align:center}
+.porte-carte{width:100%;max-width:400px;background:#fff;color:#10303f;border-radius:var(--rayon,18px);box-shadow:0 18px 50px #0006;padding:26px 24px 20px;text-align:center}
+.porte-carte,.porte-carte h1,.porte-carte label,.porte-carte p{color:#10303f}.porte-carte{color-scheme:light}.porte-carte .porte-sous,.porte-carte .porte-aide,.porte-carte .porte-bas{color:#4a6a76}.porte-carte .porte-msg.ko{color:#c5303d}
 .porte-logo{font-size:40px;line-height:1}
 .porte-carte h1{font-family:var(--titre,system-ui);font-size:30px;margin:4px 0 2px;font-weight:600}
 .porte-sous{margin:0 0 18px;color:#40606d}
 .porte-carte label[for=porte-code],.porte-carte label[for=porte-n],.porte-carte label[for=porte-cl]{display:block;text-align:left;font-weight:700;margin-bottom:6px}
-#porte-cl,#porte-n{width:100%;box-sizing:border-box;font:600 17px/1.2 system-ui,sans-serif;padding:11px 10px;border:2px solid var(--ligne,#d5e7ea);border-radius:var(--rayon-s,12px);color:var(--texte,#10303f);background:#fff;margin-bottom:12px}
+#porte-cl,#porte-n{width:100%;box-sizing:border-box;font:600 17px/1.2 system-ui,sans-serif;padding:11px 10px;border:2px solid #d5e7ea;border-radius:var(--rayon-s,12px);color:#10303f;background:#fff;margin-bottom:12px}
 #porte-n{font:700 24px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-align:center;margin-bottom:0}
 #porte-cl:focus,#porte-n:focus{outline:none;border-color:var(--lagon,#0e7c86);box-shadow:0 0 0 4px #0e7c8626}
 .porte-ligne{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}.porte-champ{min-width:0}.porte-champ[hidden]{display:none}
 .porte-ligne:has(#porte-champ-n[hidden]){grid-template-columns:1fr}
-#porte-code{width:100%;box-sizing:border-box;font:700 26px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.12em;text-align:center;text-transform:uppercase;padding:12px 10px;border:2px solid var(--ligne,#d5e7ea);border-radius:var(--rayon-s,12px);color:var(--texte,#10303f);background:#fff}
+#porte-code{width:100%;box-sizing:border-box;font:700 26px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.12em;text-align:center;text-transform:uppercase;padding:12px 10px;border:2px solid #d5e7ea;border-radius:var(--rayon-s,12px);color:#10303f;background:#fff}
 #porte-code:focus{outline:none;border-color:var(--lagon,#0e7c86);box-shadow:0 0 0 4px #0e7c8626}
 #porte-code::placeholder{color:#b5c9cf;letter-spacing:.12em}
 .porte-aide{font-size:13px;color:#5a7884;margin:6px 0 12px;text-align:left}
